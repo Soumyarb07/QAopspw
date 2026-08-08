@@ -19,6 +19,7 @@ class Loginpage{
         await this.password.fill(password);
         await this.signinbutton.click();
         await this.page.waitForLoadState('networkidle');
+        //await this.
     }
 }
 module.exports=Loginpage;
