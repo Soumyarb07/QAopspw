@@ -12,7 +12,7 @@ jobs:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
       with:
-        node-version: lts/*
+        node-version: '20'
     - name: Install dependencies
       run: npm ci
     - name: Install Playwright Browsers
@@ -21,9 +21,11 @@ jobs:
       with:
         creds: ${{ secrets.AZURE_CREDENTIALS }}
     - name: Run Playwright tests
-      run: npx playwright test --config=playwright.service.config.js --workers=4
+      run: npx playwright test --config=playwright.service.config.js --workers=4 --reporter=json,html,list
       env:
         PLAYWRIGHT_SERVICE_URL: ${{ vars.PLAYWRIGHT_SERVICE_URL }}
+        DEBUG: pw:api
+        ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: 'true'
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
