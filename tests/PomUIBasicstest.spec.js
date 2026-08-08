@@ -1,5 +1,5 @@
 const {test, expect}= require('@playwright/test');
-const {Pommanager}= require('../pageobject/POMmanager');
+const {Pommanager}= require('../pageobject/Pommanager');
 const testData = JSON.parse(JSON.stringify(require('../utils/PomUIbasictestdata.json')));
 for(const data of testData){
     
