@@ -1,5 +1,5 @@
 const {test, expect} = require('@playwright/test');
-const { assert } = require('node:console');
+const assert = require('assert');
 test('booking test', async ({ page }) => {
     await page.goto("https://eventhub.rahulshettyacademy.com/");
      await page.getByPlaceholder("you@email.com").fill("bishisoumya811@gmail.com");
@@ -18,7 +18,7 @@ test('booking test', async ({ page }) => {
     // await page.locator("#add-event-btn").click();
     await page.locator("#nav-events").click();
     await page.locator("#book-now-btn").nth(3).click();
-    assert.equal(await page.locator("#ticket-count").textContent(), "1");
+    assert.equal((await page.locator("#ticket-count").textContent()).trim(), "1");
 
 
 }); 
