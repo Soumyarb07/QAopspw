@@ -15,10 +15,14 @@ test('placeholder test',async({page})=>{
     await page.getByRole("button", { name: " India" }).nth(1).click();
     await page.getByText("PLACE ORDER").click();
     await expect(page.getByText("Thankyou for the order.")).toBeVisible(); 
-    const orderid= await page.locator(".em-spacer-1 .ng-star-inserted").textContent();
+    const orderidText = await page.locator(".em-spacer-1 .ng-star-inserted").textContent();
+    const orderid = orderidText.replace(/[^A-Za-z0-9]/g, '').trim();
     await page.getByRole("button", { name: "ORDERS" }).click();
+    await page.waitForSelector("tbody tr", { timeout: 10000 });
     console.log(orderid);
-    await page.locator("tbody tr").filter({hasText: orderid}).locator("button", { name: "View" }).click();
+    const orderRow = page.locator("tbody tr").filter({ hasText: orderid });
+    await expect(orderRow.first()).toBeVisible({ timeout: 15000 });
+    await orderRow.getByRole('button', { name: 'View' }).first().click();
 
 });
 

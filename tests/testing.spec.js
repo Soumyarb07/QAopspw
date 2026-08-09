@@ -29,17 +29,12 @@ test('demo test', async ({ page }) =>{
     await page.locator("input[value='4542 9931 9292 2293']").first().fill("4444333322221111");
     await page.locator("input[class*='input txt']").nth(1).fill("258");
     await page.locator("input[class*='input txt']").nth(2).fill("Soumya Ranjan");
-    await page.locator("[Placeholder*=Count]").pressSequentially("Ind");
-    const dropdown= page.locator("section.ta-results");
-    await dropdown.waitFor();
-    const dropdownCount= await dropdown.locator("button").count();
-    for(let i=0;i<dropdownCount;i++){
-        const text=await dropdown.locator("button").nth(i).textContent();
-        if(text==" India"){
-            await dropdown.locator("button").nth(i).click();
-            break;
-        }}
-    expect (page.locator("label[type='text']")).toHaveText("bishisoumya811@gmail.com")
+    const countryInput = page.locator("[placeholder='Select Country']");
+    await countryInput.fill('Ind');
+    const dropdown = page.locator("section.ta-results");
+    await expect(dropdown).toBeVisible({ timeout: 10000 });
+    await dropdown.locator("button", { hasText: "India" }).click();
+    await expect(page.locator("label[type='text']")).toHaveText("bishisoumya811@gmail.com");
     await page.locator(".action__submit").click();
     await expect (page.locator(".hero-primary")).toHaveText(" Thankyou for the order. ");
     const orderid= await page.locator(".em-spacer-1 .ng-star-inserted").textContent();
@@ -51,12 +46,7 @@ test('demo test', async ({ page }) =>{
         if(id==orderid){
             await page.locator("tbody tr").nth(i).locator("button").click();
             break;
-                await page.pause();
-
         }
-    
-  
-    
-
-
-}});
+    }
+    await page.close();
+});
